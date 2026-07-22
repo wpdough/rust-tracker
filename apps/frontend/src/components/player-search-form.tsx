@@ -12,12 +12,12 @@ export function PlayerSearchForm() {
   return (
     <form
       className={cn(
-        "border-input bg-card flex h-14 w-full items-center rounded-sm border pl-4 pr-1.5 transition-colors",
-        focused && "border-primary"
+        "border-input bg-card/60 flex h-14 w-full items-center rounded-sm border pl-4 pr-1.5 transition-colors",
+        focused && "border-primary bg-card"
       )}
       onSubmit={(e) => e.preventDefault()}
     >
-      <Search className="text-muted-foreground size-4 shrink-0" />
+      <Search className="text-primary size-4 shrink-0" />
       <input
         value={query}
         onChange={(e) => setQuery(e.target.value)}
@@ -30,8 +30,9 @@ export function PlayerSearchForm() {
       <button
         type="submit"
         aria-label="Search"
-        className="bg-primary text-primary-foreground hover:bg-primary/85 flex size-10 shrink-0 items-center justify-center rounded-sm transition-colors"
+        className="bg-primary text-primary-foreground hover:bg-primary/85 flex h-10 items-center gap-2 rounded-sm px-4 text-sm font-semibold tracking-wide transition-colors"
       >
+        Search
         <ArrowRight className="size-4" strokeWidth={2.5} />
       </button>
     </form>
