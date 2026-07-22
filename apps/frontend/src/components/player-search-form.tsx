@@ -5,6 +5,13 @@ import { ArrowRight, Search } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
+const rivets = [
+  "top-1.5 left-1.5",
+  "top-1.5 right-1.5",
+  "bottom-1.5 left-1.5",
+  "bottom-1.5 right-1.5",
+];
+
 export function PlayerSearchForm() {
   const [query, setQuery] = useState("");
   const [focused, setFocused] = useState(false);
@@ -12,11 +19,18 @@ export function PlayerSearchForm() {
   return (
     <form
       className={cn(
-        "border-input bg-card flex h-14 w-full items-center rounded-sm border pl-4 pr-1.5 transition-colors",
+        "border-border bg-card relative flex h-16 w-full items-center border-2 pl-5 pr-2.5 transition-colors",
         focused && "border-primary"
       )}
       onSubmit={(e) => e.preventDefault()}
     >
+      {rivets.map((pos) => (
+        <span
+          key={pos}
+          className={`bg-foreground/40 absolute size-1 rounded-full ${pos}`}
+          aria-hidden
+        />
+      ))}
       <Search className="text-muted-foreground size-4 shrink-0" />
       <input
         value={query}
@@ -30,8 +44,9 @@ export function PlayerSearchForm() {
       <button
         type="submit"
         aria-label="Search"
-        className="bg-primary text-primary-foreground hover:bg-primary/85 flex size-10 shrink-0 items-center justify-center rounded-sm transition-colors"
+        className="bg-primary text-primary-foreground hover:bg-primary/85 font-display flex h-11 items-center gap-2 px-5 text-sm tracking-widest uppercase transition-colors"
       >
+        Search
         <ArrowRight className="size-4" strokeWidth={2.5} />
       </button>
     </form>
