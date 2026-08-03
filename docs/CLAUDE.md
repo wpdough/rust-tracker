@@ -17,6 +17,14 @@ Tracks Rust (the game) player online/offline status and server activity.
 
 See [ARCHITECTURE.md](./ARCHITECTURE.md) for the reasoning behind these choices and a running log of future decisions.
 
+## External data sources
+
+Player data comes from the Steam Web API (identity, bans, global playtime) and the BattleMetrics
+API (live status, per-server sessions/playtime) — see [data-sources.md](./data-sources.md) for the
+exact endpoints, fields, and the SteamID↔BattleMetrics matching strategy (there's no direct
+lookup; it's inferred). BattleMetrics now requires an authenticated token backed by an active
+subscription for every request — token lives in `apps/backend/.env` (gitignored), never commit it.
+
 ## Rules
 
 - Record any non-obvious architectural or technology choice in `docs/ARCHITECTURE.md` as a new dated entry — don't just make the call silently.
